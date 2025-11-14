@@ -1,29 +1,29 @@
 public class Contact {
-    private String name;
-    private int type; // 1=Personal, 2=Work
-    private String phoneNumber;
+    private String label;
+    private int category;
+    private String number;
 
-    public Contact(String name, int type, String phoneNumber) {
-        this.name = name;
-        this.type = type;
-        this.phoneNumber = phoneNumber;
+    public Contact(String label, int category, String number) {
+        this.label = label;
+        this.category = category;
+        this.number = number;
     }
 
     public String getName() {
-        return name;
+        return label;
     }
 
     public int getType() {
-        return type;
+        return category;
     }
 
     public String getPhoneNumber() {
-        return phoneNumber;
+        return number;
     }
 
     @Override
     public String toString() {
-        String typeName = (type == 1) ? "Personal" : "Work";
-        return "Name: " + name + ", Type: " + typeName + ", Phone: " + phoneNumber;
+        String catName = (category == 1) ? "Personal" : "Work";
+        return "Name: " + label + ", Type: " + catName + ", Phone: " + number;
     }
 }

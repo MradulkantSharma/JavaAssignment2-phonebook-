@@ -2,88 +2,82 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class PhoneBook {
-    private ArrayList<Contact> contacts;
-    private final String fileName = "contacts.txt";
+    private ArrayList<Contact> list;
+    private final String storage = "data_contacts.txt";
 
     public PhoneBook() {
-        contacts = new ArrayList<>();
-        loadContacts(); // Load contacts from text file
+        list = new ArrayList<>();
+        loadFromFile();
     }
 
-    // Add contact
-    public void addContact(Contact contact) {
-        contacts.add(contact);
-        saveContacts();
-        System.out.println("Contact added!");
+    public void insert(Contact person) {
+        list.add(person);
+        writeToFile();
+        System.out.println("Entry added.");
     }
 
-    // Search contact by name
-    public void searchContact(String name) {
-        boolean found = false;
-        for (Contact c : contacts) {
-            if (c.getName().equalsIgnoreCase(name)) {
-                System.out.println(c);
-                found = true;
+    public void find(String key) {
+        boolean exists = false;
+        for (Contact ct : list) {
+            if (ct.getName().equalsIgnoreCase(key)) {
+                System.out.println(ct);
+                exists = true;
             }
         }
-        if (!found) {
-            System.out.println("Contact not found!");
+        if (!exists) {
+            System.out.println("No matching entry found.");
         }
     }
 
-    // Delete contact by name
-    public void deleteContact(String name) {
-        boolean removed = contacts.removeIf(c -> c.getName().equalsIgnoreCase(name));
-        if (removed) {
-            saveContacts();
-            System.out.println("Contact deleted!");
+    public void remove(String key) {
+        boolean deleted = list.removeIf(ct -> ct.getName().equalsIgnoreCase(key));
+        if (deleted) {
+            writeToFile();
+            System.out.println("Entry removed.");
         } else {
-            System.out.println("Contact not found!");
+            System.out.println("No matching entry found.");
         }
     }
 
-    // Display all contacts
-    public void displayContacts() {
-        if (contacts.isEmpty()) {
-            System.out.println("No contacts found!");
+    public void showAll() {
+        if (list.isEmpty()) {
+            System.out.println("No entries available.");
             return;
         }
-        System.out.println("----- ALL CONTACTS -----");
-        for (Contact c : contacts) {
-            System.out.println(c);
+        System.out.println("---- CONTACT LIST ----");
+        for (Contact ct : list) {
+            System.out.println(ct);
         }
     }
 
-    // Save contacts to readable text file
-    private void saveContacts() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
-            for (Contact c : contacts) {
-                writer.write(c.getName() + "," + c.getType() + "," + c.getPhoneNumber());
-                writer.newLine();
+    private void writeToFile() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(storage))) {
+            for (Contact ct : list) {
+                bw.write(ct.getName() + "," + ct.getType() + "," + ct.getPhoneNumber());
+                bw.newLine();
             }
-        } catch (IOException e) {
-            System.out.println("Error saving contacts: " + e.getMessage());
+        } catch (IOException ex) {
+            System.out.println("Unable to save: " + ex.getMessage());
         }
     }
 
-    // Load contacts from text file
-    private void loadContacts() {
-        File file = new File(fileName);
-        if (!file.exists()) return; // No file yet
+    private void loadFromFile() {
+        File f = new File(storage);
+        if (!f.exists()) return;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(",");
-                if (parts.length == 3) {
-                    String name = parts[0];
-                    int type = Integer.parseInt(parts[1]);
-                    String phone = parts[2];
-                    contacts.add(new Contact(name, type, phone));
+        try (BufferedReader br = new BufferedReader(new FileReader(f))) {
+            String ln;
+            while ((ln = br.readLine()) != null) {
+                String[] info = ln.split(",");
+                if (info.length == 3) {
+                    String nm = info[0];
+                    int tp = Integer.parseInt(info[1]);
+                    String ph = info[2];
+                    list.add(new Contact(nm, tp, ph));
                 }
             }
-        } catch (IOException e) {
-            System.out.println("Error loading contacts: " + e.getMessage());
+        } catch (IOException ex) {
+            System.out.println("Unable to load: " + ex.getMessage());
         }
     }
 }

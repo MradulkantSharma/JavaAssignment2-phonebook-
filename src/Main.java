@@ -2,49 +2,55 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        PhoneBook phoneBook = new PhoneBook();
+        Scanner input = new Scanner(System.in);
+        PhoneBook directory = new PhoneBook();
 
         while (true) {
-            System.out.println("\n===== PHONE BOOK MENU =====");
-            System.out.println("1. Add Contact");
-            System.out.println("2. Search Contact");
-            System.out.println("3. Delete Contact");
-            System.out.println("4. Display All Contacts");
-            System.out.println("5. Exit");
-            System.out.print("Enter your choice: ");
-            int choice = sc.nextInt();
-            sc.nextLine(); // consume newline
+            System.out.println("\n===== CONTACT MENU =====");
+            System.out.println("1. Add Entry");
+            System.out.println("2. Search Entry");
+            System.out.println("3. Remove Entry");
+            System.out.println("4. Show All");
+            System.out.println("5. Quit");
+            System.out.print("Select option: ");
 
-            switch (choice) {
+            int option = input.nextInt();
+            input.nextLine();
+
+            switch (option) {
                 case 1:
-                    System.out.print("Enter name: ");
-                    String name = sc.nextLine();
-                    System.out.print("Enter type (1=Personal, 2=Work): ");
-                    int type = sc.nextInt();
-                    sc.nextLine();
-                    System.out.print("Enter phone number: ");
-                    String phone = sc.nextLine();
-                    phoneBook.addContact(new Contact(name, type, phone));
+                    System.out.print("Name: ");
+                    String nm = input.nextLine();
+                    System.out.print("Type (1=>Personal, 2=>Work): ");
+                    int tp = input.nextInt();
+                    input.nextLine();
+                    System.out.print("Phone: ");
+                    String ph = input.nextLine();
+                    directory.insert(new Contact(nm, tp, ph));
                     break;
+
                 case 2:
-                    System.out.print("Enter name to search: ");
-                    String searchName = sc.nextLine();
-                    phoneBook.searchContact(searchName);
+                    System.out.print("Search name: ");
+                    String key = input.nextLine();
+                    directory.find(key);
                     break;
+
                 case 3:
-                    System.out.print("Enter name to delete: ");
-                    String deleteName = sc.nextLine();
-                    phoneBook.deleteContact(deleteName);
+                    System.out.print("Name to remove: ");
+                    String del = input.nextLine();
+                    directory.remove(del);
                     break;
+
                 case 4:
-                    phoneBook.displayContacts();
+                    directory.showAll();
                     break;
+
                 case 5:
-                    System.out.println("Exiting...");
+                    System.out.println("Closing program...");
                     System.exit(0);
+
                 default:
-                    System.out.println("Invalid choice! Please enter 1-5.");
+                    System.out.println("Invalid option.");
             }
         }
     }
